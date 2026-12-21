@@ -1,26 +1,20 @@
-import subprocess
-import os
+"""Background job dispatcher (replaces PowerShell subprocess calls)."""
+import threading
+from .pipeline import trigger_download as run_pipeline
 
 
-def trigger_download(youtube_url: str):
-  """Triggers the PowerShell sync script asynchronously in the background,
+def trigger_download_async(url: str) -> None:
+    """Run the full pipeline in a background daemon thread."""
+    thread = threading.Thread(
+        target=run_pipeline,
+        args=(url,),
+        daemon=True,
+        name=f"download-{url[-8:]}",  # short traceable name
+    )
+    thread.start()
 
-  passing the YouTube URL as an argument.
-  """
-  ps_script_path = (
-    "scripts/download_single.ps1"
-  )
 
-  if not os.path.exists(ps_script_path):
-    raise FileNotFoundError(f"PowerShell script not found at {ps_script_path}")
-
-  # Spawn the background process without blocking Flask
-  subprocess.Popen([
-      "powershell.exe",
-      "-ExecutionPolicy",
-      "Bypass",
-      "-File",
-      ps_script_path,
-      "-Url",
-      youtube_url,
-  ])
+# Alias to match old API
+def trigger_download(url: str) -> None:
+    """Public alias that kicks off a background download thread."""
+    trigger_download_async(url)

@@ -1,5 +1,9 @@
-directory: /path/to/your/music/library
-library: ~/.config/beets/library.db
+# Beets config for ytdl-bridge
+# ⚠️ AcoustID API key must be injected before first run
+# Replace ACOUSTID_API_KEY_PLACEHOLDER with your key from https://acoustid.org/api-key
+
+directory: /music
+library: /data/library.db
 
 plugins:
   - chroma
@@ -12,9 +16,6 @@ plugins:
   - musicbrainz
   - lastgenre
   - edit
-
-edit:
-  editor: notepad.exe
 
 lastgenre:
   auto: yes
@@ -42,7 +43,7 @@ paths:
   comp: Compilations/$album/$title
 
 acoustid:
-  apikey: YOUR_ACOUSTID_API_KEY_HERE
+  apikey: ACOUSTID_API_KEY_PLACEHOLDER
 
 chroma:
   auto: yes

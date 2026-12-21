@@ -1,19 +1,50 @@
-# Python-generated files
+# Python
 __pycache__/
 *.py[oc]
 build/
 dist/
 wheels/
 *.egg-info
-
-# Virtual environments
 .venv
 
-# Local machine configurations and secrets
-local_config.ps1
+# Virtual environments (if using locally)
 .env
-start_bridge.bat
 
-# IDE specific files
+# Local machine configurations and secrets (gitignored by design)
+.env
+local_config.ps1
+*.log
+
+# IDE
 .vscode/
 .idea/
+*.swp
+*.swo
+
+# Sensitive config files
+config/beets/config.yaml  # contains AcoustID key — keep out of VCS
+
+# Development build outputs
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Worktree artifacts
+*.tmp
+
+# Media & runtime data (never commit)
+downloaded_archive.txt
+current_archive.txt
+merged_archive.txt
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.wav
+*.jpg
+*.jpeg
+*.png
+*.db
+staging/
+data/
+music/

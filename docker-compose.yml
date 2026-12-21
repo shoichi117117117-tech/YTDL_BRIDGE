@@ -1,0 +1,36 @@
+services:
+  ytdl-bridge:
+    build: .
+    env_file: .env
+    user: "${UID}:${GID}"
+    environment:
+      - MUSIC_DIR=/music
+    volumes:
+      - "${MUSIC_DIR}:/music"
+      - bridge-data:/data
+      - ./config/beets:/config/beets:ro
+    ports: ["${YTDL_PORT:-5000}:5000"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  navidrome:
+    image: deluan/navidrome:latest
+    user: "${UID}:${GID}"
+    volumes:
+      - "${MUSIC_DIR}:/music:ro"
+      - navidrome-data:/data
+    environment:
+      - ND_MUSICFOLDER=/music
+      - ND_DATAFOLDER=/data
+      - ND_SCANNERENABLED=true
+    ports: ["${NAVIDROME_PORT:-4533}:4533"]
+    restart: unless-stopped
+
+volumes:
+  bridge-data:
+  navidrome-data:

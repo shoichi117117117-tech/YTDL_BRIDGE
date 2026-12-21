@@ -1,0 +1,41 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# IDE / editor files
+.idea
+.vscode
+*.swp
+*.swo
+
+# Local configs and secrets
+.env
+local_config.ps1
+*.log
+
+# Tests
+tests/
+test_*.py
+*_test.py
+
+# Example files (keep if useful, but typically user creates their own)
+.env.example
+config.example.yaml
+navidrome.example.toml
+
+# Build artifacts
+__pycache__
+*.pyc
+.pytest_cache
+.coverage
+htmlcov
+
+# Worktree / build cache
+dist
+build
+.venv
+
+# Temporary files
+*.tmp
+*.temp
