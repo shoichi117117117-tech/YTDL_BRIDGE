@@ -8,6 +8,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libchromaprint-tools \
     && rm -rf /var/lib/apt/lists/*
 
+# Install deno (required by yt-dlp for YouTube JS extraction)
+COPY --from=denoland/deno:bin /deno /usr/local/bin/deno
+
 # Copy project files and sync Python deps (as root)
 COPY pyproject.toml uv.lock README.md ./
 RUN uv sync --frozen --no-dev --no-install-project

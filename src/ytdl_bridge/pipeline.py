@@ -44,6 +44,7 @@ def _download_and_ingest(youtube_url: str) -> None:
     output_file = settings.staging_dir / "%(uploader)s - %(title)s.%(ext)s"
     cmd = [
         "yt-dlp",
+        "--remote-components", "ejs:github",
         "--no-playlist",
         "--download-archive", str(settings.archive_file),
         "-x", "--audio-format", "mp3",
